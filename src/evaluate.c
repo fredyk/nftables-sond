@@ -2393,7 +2393,8 @@ static int expr_evaluate_mapping(struct eval_ctx *ctx, struct expr **expr)
 	if (!set_is_map(set->flags))
 		return set_error(ctx, set, "set is not a map");
 
-	expr_set_context(&ctx->ectx, set->key->dtype, set->key->len);
+	__expr_set_context(&ctx->ectx, set->key->dtype, set->key->byteorder, set->key->len, 0);
+
 	ctx->ectx.key = key;
 
 	if (expr_evaluate(ctx, &mapping->left) < 0)

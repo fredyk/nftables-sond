@@ -68,6 +68,42 @@
     {
       "map": {
         "family": "ip",
+        "name": "w",
+        "table": "ipfoo",
+        "type": {
+          "typeof": {
+            "numgen": {
+              "mode": "inc",
+              "mod": 3,
+              "offset": 0
+            }
+          }
+        },
+        "handle": 0,
+        "map": "mark",
+        "elem": [
+          [
+            0,
+            9
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      }
+    },
+    {
+      "map": {
+        "family": "ip",
         "name": "x",
         "table": "ipfoo",
         "type": "ipv4_addr",
@@ -412,6 +448,37 @@
       }
     },
     {
+      "rule": {
+        "family": "ip",
+        "table": "ipfoo",
+        "chain": "c",
+        "handle": 0,
+        "expr": [
+          {
+            "mangle": {
+              "key": {
+                "meta": {
+                  "key": "mark"
+                }
+              },
+              "value": {
+                "map": {
+                  "key": {
+                    "numgen": {
+                      "mode": "inc",
+                      "mod": 2000,
+                      "offset": 0
+                    }
+                  },
+                  "data": "@w"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
       "table": {
         "family": "ip6",
         "name": "ip6foo",
@@ -466,6 +533,42 @@
         "map": [
           "ipv6_addr",
           "inet_service"
+        ]
+      }
+    },
+    {
+      "map": {
+        "family": "ip6",
+        "name": "w",
+        "table": "ip6foo",
+        "type": {
+          "typeof": {
+            "numgen": {
+              "mode": "inc",
+              "mod": 3,
+              "offset": 0
+            }
+          }
+        },
+        "handle": 0,
+        "map": "mark",
+        "elem": [
+          [
+            0,
+            9
+          ],
+          [
+            1,
+            8
+          ],
+          [
+            2,
+            7
+          ],
+          [
+            3,
+            6
+          ]
         ]
       }
     },
@@ -781,6 +884,37 @@
                     }
                   },
                   "data": "@t2"
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rule": {
+        "family": "ip6",
+        "table": "ip6foo",
+        "chain": "c",
+        "handle": 0,
+        "expr": [
+          {
+            "mangle": {
+              "key": {
+                "meta": {
+                  "key": "mark"
+                }
+              },
+              "value": {
+                "map": {
+                  "key": {
+                    "numgen": {
+                      "mode": "inc",
+                      "mod": 2000,
+                      "offset": 0
+                    }
+                  },
+                  "data": "@w"
                 }
               }
             }
